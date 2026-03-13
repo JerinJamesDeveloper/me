@@ -1,0 +1,10 @@
+Options -MultiViews
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Redirect legacy .html endpoints to pretty URLs
+RewriteRule ^(about|projects|tools|contact|home)\.html$ $1/ [R=301,L]
+
+# Ensure trailing slash for known routes (avoids 404s on some hosts)
+RewriteRule ^(about|projects|tools|contact|home)$ $1/ [R=301,L]

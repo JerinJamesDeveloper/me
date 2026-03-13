@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jerin James — Software Developer</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 80px;
+      align-items: center;
+      padding: 80px 48px 80px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .hero-left {}
+
+    .hero-availability {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 100px;
+      font-size: 12px; font-weight: 600;
+      color: #059669;
+      margin-bottom: 32px;
+    }
+    .hero-availability::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero-title {
+      font-size: clamp(42px, 5vw, 68px);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--orange);
+    }
+    .hero-title .line-blue { color: var(--blue); font-style: normal; }
+
+    .hero-body {
+      font-size: 16px;
+      color: var(--gray-600);
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .hero-ctas {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+
+    .hero-metrics {
+      display: flex; gap: 40px;
+      padding-top: 40px;
+      border-top: 1px solid var(--gray-200);
+    }
+    .metric-num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--black);
+      letter-spacing: -1px;
+    }
+    .metric-num span { color: var(--orange); }
+    .metric-label {
+      font-size: 12px;
+      color: var(--gray-400);
+      letter-spacing: 0.3px;
+      margin-top: 2px;
+    }
+
+    /* Hero Right – card stack */
+    .hero-right {
+      position: relative;
+    }
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .hero-card-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .hero-card-avatar {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .hero-card-name { font-size: 15px; font-weight: 700; }
+    .hero-card-role { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+
+    .skills-chips {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 24px;
+    }
+    .chip {
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: 11px; font-weight: 600;
+      border: 1px solid;
+    }
+    .chip-flutter { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .chip-node    { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .chip-react   { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+    .chip-ai      { background: var(--orange-pale); border-color: var(--orange-light); color: var(--orange); }
+
+    .hero-card-divider { height: 1px; background: var(--gray-200); margin: 20px 0; }
+
+    .mini-projects { display: flex; flex-direction: column; gap: 10px; }
+    .mini-project {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px;
+      background: var(--gray-100);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .mini-project-icon {
+      font-size: 16px; width: 28px; text-align: center;
+    }
+    .mini-project-name { font-weight: 600; flex: 1; }
+    .mini-project-badge {
+      font-size: 10px; font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+    .badge-live { background: #dcfce7; color: #16a34a; }
+    .badge-tool { background: var(--blue-pale); color: var(--blue); }
+
+    /* ── ABOUT STRIP ── */
+    .about-strip {
+      background: var(--black);
+      color: white;
+      padding: 64px 48px;
+    }
+    .about-strip-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-strip h2 {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+    .about-strip h2 em { color: var(--orange); font-style: italic; }
+    .about-strip p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #a8a49e;
+      margin-bottom: 14px;
+    }
+    .about-strip p:last-child { margin-bottom: 0; }
+    .about-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: #2a2a28;
+      border: 1px solid #2a2a28;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .about-fact {
+      background: #1a1a18;
+      padding: 28px 24px;
+    }
+    .about-fact-num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: -1px;
+    }
+    .about-fact-label {
+      font-size: 13px;
+      color: #706c64;
+      margin-top: 4px;
+    }
+
+    /* ── WORK PREVIEW ── */
+    .work-preview {
+      padding: 100px 48px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .work-preview-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 56px;
+      gap: 24px;
+    }
+    .work-preview-header h2 {
+      font-size: 42px; font-weight: 700;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+    }
+    .work-preview-header h2 em { color: var(--orange); }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .preview-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .preview-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+    }
+    .preview-card-thumb {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 52px;
+      position: relative;
+      overflow: hidden;
+    }
+    .thumb-flutter { background: linear-gradient(135deg, #eff6ff, #dbeafe); }
+    .thumb-healthcare { background: linear-gradient(135deg, #f0fdf4, #dcfce7); }
+    .thumb-tools { background: linear-gradient(135deg, #fff3ec, #ffe4cc); }
+    .thumb-web { background: linear-gradient(135deg, #eff6ff, #e0f2fe); }
+    .thumb-ai { background: linear-gradient(135deg, #fefce8, #fef08a); }
+    .thumb-erp { background: linear-gradient(135deg, #fdf4ff, #e9d5ff); }
+
+    .preview-card-body { padding: 20px 22px 22px; }
+    .preview-card-cat {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+    .preview-card-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+    .preview-card-desc {
+      font-size: 13px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    /* ── SKILLS TEASER ── */
+    .skills-teaser {
+      background: var(--gray-100);
+      padding: 80px 48px;
+    }
+    .skills-teaser-inner {
+      max-width: 1280px; margin: 0 auto;
+    }
+    .skills-teaser h2 {
+      font-size: 38px; font-weight: 700;
+      letter-spacing: -1px; margin-bottom: 8px;
+    }
+    .skills-teaser p {
+      font-size: 15px; color: var(--gray-600);
+      margin-bottom: 40px;
+    }
+    .skills-flow {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 32px;
+    }
+    .skill-pill {
+      padding: 8px 18px;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 100px;
+      font-size: 13px; font-weight: 500;
+      color: var(--black);
+      cursor: default;
+      transition: all 0.2s;
+    }
+    .skill-pill:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: var(--orange-pale);
+    }
+    .skill-pill.hot {
+      background: var(--black);
+      border-color: var(--black);
+      color: white;
+    }
+
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; gap: 48px; padding: 60px 28px; }
+      .hero-right { display: none; }
+      .preview-grid { grid-template-columns: 1fr 1fr; }
+      .about-strip-inner { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .hero { padding: 40px 20px; }
+      .hero-title { font-size: 38px; }
+      .hero-metrics { gap: 24px; }
+      .work-preview { padding: 60px 20px; }
+      .work-preview-header { flex-direction: column; align-items: flex-start; }
+      .preview-grid { grid-template-columns: 1fr; }
+      .about-strip { padding: 48px 20px; }
+      .about-right { grid-template-columns: 1fr 1fr; }
+      .skills-teaser { padding: 60px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+  <!-- NAV -->
+  <nav>
+    <a href="./" class="nav-logo">jerin<span>.</span>dev</a>
+    <ul class="nav-links">
+      <li><a href="./" class="active">Home</a></li>
+      <li><a href="projects/">Projects</a></li>
+      <li><a href="tools/">Dev Tools</a></li>
+      <li><a href="about/">About</a></li>
+      <li><a href="contact/" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-availability animate">Available for new projects</div>
+
+      <h1 class="hero-title animate delay-1">
+        Building apps<br>
+        that <em>actually</em><br>
+        <span class="line-blue">ship.</span>
+      </h1>
+
+      <p class="hero-body animate delay-2">
+        I'm Jerin James, a software developer from Kerala. I build Flutter apps, full-stack systems, 
+        and developer tools — with a focus on clean architecture and real-world impact. 
+        Not just code for code's sake.
+      </p>
+
+      <div class="hero-ctas animate delay-3">
+        <a href="projects/" class="btn-primary">See my work →</a>
+        <a href="about/" class="btn-outline">About me</a>
+      </div>
+
+      <div class="hero-metrics animate delay-4">
+        <div>
+          <div class="metric-num">20<span>+</span></div>
+          <div class="metric-label">Apps shipped</div>
+        </div>
+        <div>
+          <div class="metric-num">3<span>+</span></div>
+          <div class="metric-label">Years building</div>
+        </div>
+        <div>
+          <div class="metric-num">6</div>
+          <div class="metric-label">Dev tools built</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right animate delay-3">
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="hero-card-avatar">👨‍💻</div>
+          <div>
+            <div class="hero-card-name">Jerin James</div>
+            <div class="hero-card-role">Software Developer · Kochi, India</div>
+          </div>
+        </div>
+
+        <div class="skills-chips">
+          <span class="chip chip-flutter">Flutter</span>
+          <span class="chip chip-node">Node.js</span>
+          <span class="chip chip-react">React</span>
+          <span class="chip chip-ai">AI/ML</span>
+          <span class="chip chip-flutter">Clean Architecture</span>
+          <span class="chip chip-node">PostgreSQL</span>
+        </div>
+
+        <div class="hero-card-divider"></div>
+        <div style="font-size:11px; font-weight:600; color: var(--gray-400); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px;">Recent highlights</div>
+
+        <div class="mini-projects">
+          <div class="mini-project">
+            <span class="mini-project-icon">🏥</span>
+            <span class="mini-project-name">ClinicFlow HMS</span>
+            <span class="mini-project-badge badge-live">5+ hospitals</span>
+          </div>
+          <div class="mini-project">
+            <span class="mini-project-icon">🛠️</span>
+            <span class="mini-project-name">Embit Dev Tool</span>
+            <span class="mini-project-badge badge-tool">10K+ installs</span>
+          </div>
+          <div class="mini-project">
+            <span class="mini-project-icon">🌱</span>
+            <span class="mini-project-name">Plant Disease AI</span>
+            <span class="mini-project-badge badge-live">94% accuracy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT STRIP -->
+  <div class="about-strip">
+    <div class="about-strip-inner">
+      <div>
+        <div class="section-eyebrow" style="color: var(--orange-light);">Who I am</div>
+        <h2>A developer who <em>cares</em> about the details</h2>
+        <p>
+          I've spent the past few years building software that people actually use — hospital systems, 
+          e-commerce platforms, AI tools, and developer utilities. I work across the full stack, 
+          with Flutter as my home base for mobile and React / Node.js for everything web.
+        </p>
+        <p>
+          I'm especially drawn to problems in healthcare tech and developer tooling. 
+          There's something satisfying about writing code that makes other developers' lives easier 
+          — or that a doctor uses to look up patient data mid-consultation.
+        </p>
+      </div>
+      <div class="about-right">
+        <div class="about-fact">
+          <div class="about-fact-num">Flutter</div>
+          <div class="about-fact-label">Primary stack</div>
+        </div>
+        <div class="about-fact">
+          <div class="about-fact-num">LIMS</div>
+          <div class="about-fact-label">Current role @ MEDAS</div>
+        </div>
+        <div class="about-fact">
+          <div class="about-fact-num">HL7</div>
+          <div class="about-fact-label">Healthcare protocols</div>
+        </div>
+        <div class="about-fact">
+          <div class="about-fact-num">BLoC</div>
+          <div class="about-fact-label">Architecture of choice</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK PREVIEW -->
+  <div class="work-preview">
+    <div class="work-preview-header">
+      <div>
+        <div class="section-eyebrow">Selected work</div>
+        <h2>Things I've <em>built</em></h2>
+      </div>
+      <a href="projects/" class="btn-outline" style="flex-shrink:0;">All projects →</a>
+    </div>
+
+    <div class="preview-grid">
+      <a href="projects/#clinicflow" class="preview-card">
+        <div class="preview-card-thumb thumb-healthcare">🏥</div>
+        <div class="preview-card-body">
+          <div class="preview-card-cat">Healthcare · Full Stack</div>
+          <div class="preview-card-title">ClinicFlow HMS</div>
+          <div class="preview-card-desc">Hospital management with doctor, nurse, lab and pharmacy workbenches. Multi-tenant, real-time.</div>
+        </div>
+      </a>
+
+      <a href="tools/#embit-dev" class="preview-card">
+        <div class="preview-card-thumb thumb-tools">🛠️</div>
+        <div class="preview-card-body">
+          <div class="preview-card-cat">Developer Tool · Flutter Package</div>
+          <div class="preview-card-title">Embit Dev Tool</div>
+          <div class="preview-card-desc">Full app control in dev mode — Firebase analytics, API monitoring, bug reporting, all-in-one.</div>
+        </div>
+      </a>
+
+      <a href="projects/#plant" class="preview-card">
+        <div class="preview-card-thumb thumb-ai">🌱</div>
+        <div class="preview-card-body">
+          <div class="preview-card-cat">AI · Mobile</div>
+          <div class="preview-card-title">Plant Disease Detector</div>
+          <div class="preview-card-desc">TensorFlow-powered disease detection from photos. 94% accuracy, 5K daily scans.</div>
+        </div>
+      </a>
+
+      <a href="projects/#ecommerce" class="preview-card">
+        <div class="preview-card-thumb thumb-flutter">🛍️</div>
+        <div class="preview-card-body">
+          <div class="preview-card-cat">E-Commerce · Flutter</div>
+          <div class="preview-card-title">Multi-Platform Store</div>
+          <div class="preview-card-desc">Full commerce platform — filters, cart, payments, role-based access. 10K+ users.</div>
+        </div>
+      </a>
+
+      <a href="tools/#hivemind" class="preview-card">
+        <div class="preview-card-thumb thumb-tools">📡</div>
+        <div class="preview-card-body">
+          <div class="preview-card-cat">Hardware · IoT Tool</div>
+          <div class="preview-card-title">Hive Mind</div>
+          <div class="preview-card-desc">Flutter package + MQTT protocol layer for hardware developers to connect devices easily.</div>
+        </div>
+      </a>
+
+      <a href="projects/#emrp" class="preview-card">
+        <div class="preview-card-thumb thumb-erp">💼</div>
+        <div class="preview-card-body">
+          <div class="preview-card-cat">Business · ERP</div>
+          <div class="preview-card-title">EMRP System</div>
+          <div class="preview-card-desc">GST billing, inventory, analytics for SMBs doing ₹5L–₹25L/month. Web + mobile.</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- SKILLS TEASER -->
+  <div class="skills-teaser">
+    <div class="skills-teaser-inner">
+      <div class="section-eyebrow">Technical skills</div>
+      <h2>The stack I work in</h2>
+      <p>A mix of mobile-first development, full-stack engineering, and a growing interest in developer tooling and AI integrations.</p>
+      <div class="skills-flow">
+        <span class="skill-pill hot">Flutter</span>
+        <span class="skill-pill hot">Dart</span>
+        <span class="skill-pill hot">BLoC</span>
+        <span class="skill-pill">Clean Architecture</span>
+        <span class="skill-pill hot">Node.js</span>
+        <span class="skill-pill">Express</span>
+        <span class="skill-pill hot">React</span>
+        <span class="skill-pill">Next.js</span>
+        <span class="skill-pill">TypeScript</span>
+        <span class="skill-pill">PostgreSQL</span>
+        <span class="skill-pill">MongoDB</span>
+        <span class="skill-pill">Firebase</span>
+        <span class="skill-pill">TensorFlow</span>
+        <span class="skill-pill">MQTT</span>
+        <span class="skill-pill">HL7 / ASTM</span>
+        <span class="skill-pill">Docker</span>
+        <span class="skill-pill">C# / .NET</span>
+        <span class="skill-pill">REST APIs</span>
+        <span class="skill-pill">WebSockets</span>
+        <span class="skill-pill">Git / CI-CD</span>
+      </div>
+      <a href="about/" class="btn-outline">Full background →</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">jerin<span>.</span>dev</div>
+    <p>© 2025 Jerin James · Kochi, Kerala</p>
+    <div class="footer-links">
+      <a href="projects/">Projects</a>
+      <a href="tools/">Dev Tools</a>
+      <a href="about/">About</a>
+      <a href="contact/">Contact</a>
+    </div>
+  </footer>
+
+  </div><!-- .page -->
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dev Tools — Jerin James</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .page-hero {
+      padding: 80px 48px 64px;
+      max-width: 1280px; margin: 0 auto;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .page-hero h1 {
+      font-size: 56px; font-weight: 900;
+      letter-spacing: -2px; line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .page-hero h1 em { color: var(--orange); }
+    .page-hero p { font-size: 16px; color: var(--gray-600); max-width: 560px; line-height: 1.75; }
+
+    /* ── TOOL BLOCKS ── */
+    .tool-section {
+      max-width: 1280px; margin: 0 auto;
+      padding: 72px 48px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .tool-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    .tool-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-family: var(--font-mono);
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .badge-package { background: var(--blue-pale); color: var(--blue); }
+    .badge-starter { background: var(--orange-pale); color: var(--orange); }
+    .badge-web { background: #f0fdf4; color: #16a34a; }
+    .badge-iot { background: #fdf4ff; color: #9333ea; }
+
+    .tool-title {
+      font-size: 38px; font-weight: 900;
+      letter-spacing: -1.5px; line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .tool-tagline {
+      font-size: 15px; color: var(--gray-600);
+      line-height: 1.8; margin-bottom: 24px;
+    }
+
+    .tool-right {
+      background: var(--gray-100);
+      border-radius: 14px;
+      padding: 32px;
+    }
+    .tool-right-label {
+      font-family: var(--font-mono);
+      font-size: 10px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--gray-400); margin-bottom: 16px;
+    }
+    .tool-stat-row {
+      display: flex; justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .tool-stat-row:last-child { border-bottom: none; }
+    .tool-stat-key { font-size: 13px; color: var(--gray-600); }
+    .tool-stat-val { font-size: 13px; font-weight: 600; }
+
+    .tool-features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .feature-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 20px;
+      transition: all 0.2s;
+    }
+    .feature-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .feature-card-icon {
+      font-size: 22px; margin-bottom: 10px;
+    }
+    .feature-card-title {
+      font-size: 14px; font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .feature-card-desc {
+      font-size: 12px; color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    /* Code snippet */
+    .code-block {
+      background: var(--black);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin: 24px 0;
+      overflow-x: auto;
+    }
+    .code-block pre {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.7;
+      color: #e2e0da;
+    }
+    .code-comment { color: #5c5852; }
+    .code-keyword { color: var(--orange-light); }
+    .code-string { color: #86efac; }
+    .code-fn { color: var(--blue-light); }
+
+    /* ── EMBIT FAMILY BANNER ── */
+    .embit-banner {
+      background: linear-gradient(135deg, var(--black) 0%, #1a1a18 100%);
+      padding: 64px 48px;
+      margin: 0 48px 0;
+      border-radius: 16px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .embit-banner::before {
+      content: 'EMBIT';
+      position: absolute;
+      right: -40px; top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display);
+      font-size: 200px; font-weight: 900;
+      color: rgba(255,255,255,0.03);
+      letter-spacing: -8px;
+      pointer-events: none;
+    }
+    .embit-banner h2 {
+      font-size: 36px; font-weight: 700;
+      letter-spacing: -1px; margin-bottom: 12px;
+    }
+    .embit-banner h2 span { color: var(--orange); }
+    .embit-banner p {
+      font-size: 15px; color: #9ca39c;
+      max-width: 500px; line-height: 1.7;
+    }
+
+    @media (max-width: 1024px) {
+      .tool-header { grid-template-columns: 1fr; gap: 40px; }
+      .tool-features-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .page-hero { padding: 48px 20px 40px; }
+      .page-hero h1 { font-size: 36px; }
+      .tool-section { padding: 48px 20px; }
+      .tool-title { font-size: 28px; }
+      .tool-features-grid { grid-template-columns: 1fr; }
+      .embit-banner { margin: 0 20px; padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <nav>
+    <a href="../" class="nav-logo">jerin<span>.</span>dev</a>
+    <ul class="nav-links">
+      <li><a href="../">Home</a></li>
+      <li><a href="../projects/">Projects</a></li>
+      <li><a href="./" class="active">Dev Tools</a></li>
+      <li><a href="../about/">About</a></li>
+      <li><a href="../contact/" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero animate">
+    <div class="section-eyebrow">Developer Tooling</div>
+    <h1>Tools I built for <em>developers</em></h1>
+    <p>A collection of packages, kits, and platforms that make Flutter development faster, more observable, and more scalable.</p>
+  </div>
+
+  <!-- EMBIT BANNER -->
+  <div style="max-width:1280px; margin: 64px auto 0; padding: 0 48px;">
+    <div class="embit-banner animate delay-1">
+      <div style="font-family: var(--font-mono); font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color: var(--orange); margin-bottom:12px;">The Embit Suite</div>
+      <h2>A family of tools for <span>serious Flutter developers</span></h2>
+      <p>From code generation to runtime observability to architecture patterns — the Embit suite covers the full development lifecycle.</p>
+    </div>
+  </div>
+
+  <!-- EMBIT DEV TOOL -->
+  <div class="tool-section" id="embit-dev">
+    <div class="tool-header">
+      <div>
+        <span class="tool-badge badge-package">Flutter Package</span>
+        <h2 class="tool-title">Embit Dev Tool</h2>
+        <p class="tool-tagline">
+          One package that gives you full visibility and control over your Flutter app during development. 
+          Add it, shake your device, and you have a debug panel that no one else has built quite like this.
+        </p>
+        <div class="project-tags" style="margin-bottom:0;">
+          <span class="tag">Flutter</span>
+          <span class="tag">Firebase</span>
+          <span class="tag">Dart</span>
+          <span class="tag tag-orange">Dev Tool</span>
+        </div>
+      </div>
+      <div class="tool-right">
+        <div class="tool-right-label">Package stats</div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Installations</span>
+          <span class="tool-stat-val">10,000+</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Active developers</span>
+          <span class="tool-stat-val">50+</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Type</span>
+          <span class="tool-stat-val">Flutter package</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Platform</span>
+          <span class="tool-stat-val">iOS + Android</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-features-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">📊</div>
+        <div class="feature-card-title">Firebase Analytics Panel</div>
+        <div class="feature-card-desc">See real-time events, user properties, and conversion funnels without opening the Firebase console.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔌</div>
+        <div class="feature-card-title">API Request Monitor</div>
+        <div class="feature-card-desc">Intercepts all HTTP traffic in dev mode. View request/response, latency, and errors in a clean overlay.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🐛</div>
+        <div class="feature-card-title">Bug Reporter</div>
+        <div class="feature-card-desc">Shake to capture a screenshot + logs + device info and send a structured bug report instantly.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🎛️</div>
+        <div class="feature-card-title">App Control Panel</div>
+        <div class="feature-card-desc">Toggle feature flags, change environments, clear local storage, and simulate edge cases from within the app.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📱</div>
+        <div class="feature-card-title">Device Info View</div>
+        <div class="feature-card-desc">Full device specs, OS version, available memory, and build info in one place during debug sessions.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔒</div>
+        <div class="feature-card-title">Dev-only Activation</div>
+        <div class="feature-card-desc">Embit Dev Tool is fully stripped from release builds. Zero overhead in production — no code, no size, no risk.</div>
+      </div>
+    </div>
+
+    <div class="code-block" style="margin-top:32px;">
+      <pre><span class="code-comment">// Install</span>
+flutter pub add embit_dev_tool
+
+<span class="code-comment">// Wrap your app</span>
+<span class="code-keyword">void</span> <span class="code-fn">main</span>() {
+  runApp(
+    <span class="code-fn">EmbitDevTool</span>(
+      enabled: kDebugMode,
+      child: <span class="code-fn">MyApp</span>(),
+    ),
+  );
+}</pre>
+    </div>
+  </div>
+
+  <!-- EMBIT CLEAN ARC GENERATOR -->
+  <div class="tool-section" id="clean-arc">
+    <div class="tool-header">
+      <div>
+        <span class="tool-badge badge-package">Code Generator</span>
+        <h2 class="tool-title">Embit Clean Arc Generator</h2>
+        <p class="tool-tagline">
+          Scaffold an entire Flutter feature in seconds. Generates the full clean architecture layer — 
+          data, domain, presentation — following conventions that scale. No more repetitive boilerplate.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Dart</span>
+          <span class="tag">Code Gen</span>
+          <span class="tag">BLoC</span>
+          <span class="tag">Clean Architecture</span>
+          <span class="tag tag-blue">4.8★ rating</span>
+        </div>
+      </div>
+      <div class="tool-right">
+        <div class="tool-right-label">Generator stats</div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Projects scaffolded</span>
+          <span class="tool-stat-val">100+</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Rating</span>
+          <span class="tool-stat-val">4.8 ★</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Generates</span>
+          <span class="tool-stat-val">Models, Repos, BLoCs, UI</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background: var(--gray-100); border-radius:12px; padding: 28px 32px; margin-bottom: 24px;">
+      <div style="font-family: var(--font-mono); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; color: var(--gray-400); margin-bottom:16px;">What gets generated per feature</div>
+      <div style="display:grid; grid-template-columns: repeat(4,1fr); gap: 16px;">
+        <div>
+          <div style="font-size:12px; font-weight:700; color: var(--orange); margin-bottom:8px;">DATA LAYER</div>
+          <div style="font-size:12px; color: var(--gray-600); line-height:1.8;">Model class<br>API service<br>Local datasource<br>Repository impl</div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:700; color: var(--blue); margin-bottom:8px;">DOMAIN</div>
+          <div style="font-size:12px; color: var(--gray-600); line-height:1.8;">Entity<br>Repository interface<br>Use cases<br>Failures</div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:700; color: #059669; margin-bottom:8px;">PRESENTATION</div>
+          <div style="font-size:12px; color: var(--gray-600); line-height:1.8;">BLoC / Cubit<br>Events & States<br>Page widget<br>Widgets dir</div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:700; color: var(--gray-400); margin-bottom:8px;">WIRING</div>
+          <div style="font-size:12px; color: var(--gray-600); line-height:1.8;">DI registration<br>Route entry<br>Barrel exports<br>Test stubs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLUTTER CLEAN ARC + AGENT STARTER KIT -->
+  <div class="tool-section" id="starter-kit">
+    <div class="tool-header">
+      <div>
+        <span class="tool-badge badge-starter">Starter Kit</span>
+        <h2 class="tool-title">Flutter Clean Arc + AI Agent Starter Kit</h2>
+        <p class="tool-tagline">
+          A production-ready Flutter project template for teams that want to move fast and use AI agents 
+          in their dev workflow. Pre-wired with clean architecture, BLoC, GetIt, and agent-friendly code structure.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Flutter</span>
+          <span class="tag">BLoC</span>
+          <span class="tag">GetIt</span>
+          <span class="tag">AI Agents</span>
+          <span class="tag tag-orange">Starter Kit</span>
+        </div>
+      </div>
+      <div class="tool-right">
+        <div class="tool-right-label">Kit includes</div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Architecture</span>
+          <span class="tool-stat-val">Clean + BLoC</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">DI</span>
+          <span class="tool-stat-val">GetIt + Injectable</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">AI-agent support</span>
+          <span class="tool-stat-val">✓ Built-in</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">CI/CD</span>
+          <span class="tool-stat-val">GitHub Actions</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-features-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">🏗️</div>
+        <div class="feature-card-title">Production Structure</div>
+        <div class="feature-card-desc">Feature-first folders, barrel exports, and layer separation that scales to 50+ features without chaos.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🤖</div>
+        <div class="feature-card-title">AI Agent Ready</div>
+        <div class="feature-card-desc">Structured for AI-assisted development — agent context files, consistent patterns, and prompt-friendly architecture.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🚀</div>
+        <div class="feature-card-title">Ship Fast</div>
+        <div class="feature-card-desc">Auth, routing, error handling, and theming pre-built. Start on features day one, not infrastructure.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIVE MIND -->
+  <div class="tool-section" id="hivemind">
+    <div class="tool-header">
+      <div>
+        <span class="tool-badge badge-iot">IoT · Hardware</span>
+        <h2 class="tool-title">Hive Mind</h2>
+        <p class="tool-tagline">
+          A Flutter package and protocol layer that lets hardware developers connect their devices 
+          through MQTT with minimal setup. Abstracts broker connections, topic management, and 
+          message parsing behind a clean, typed API.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Flutter</span>
+          <span class="tag">MQTT</span>
+          <span class="tag">IoT</span>
+          <span class="tag">Hardware</span>
+          <span class="tag tag-blue">Dart Package</span>
+        </div>
+      </div>
+      <div class="tool-right">
+        <div class="tool-right-label">Protocol support</div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Protocol</span>
+          <span class="tool-stat-val">MQTT 3.1 / 5.0</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Connection type</span>
+          <span class="tool-stat-val">TCP / WebSocket</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">QoS levels</span>
+          <span class="tool-stat-val">0, 1, 2</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Typed messages</span>
+          <span class="tool-stat-val">✓</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-features-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">🔗</div>
+        <div class="feature-card-title">Easy Device Connection</div>
+        <div class="feature-card-desc">Connect hardware to a Flutter app with a few lines of code. No MQTT expertise required.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📡</div>
+        <div class="feature-card-title">Topic Management</div>
+        <div class="feature-card-desc">Typed topic subscriptions with automatic message parsing. Structured data, not raw bytes.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔄</div>
+        <div class="feature-card-title">Auto Reconnect</div>
+        <div class="feature-card-desc">Handles connection drops, retries, and state restoration transparently. Your app just works.</div>
+      </div>
+    </div>
+
+    <div class="code-block" style="margin-top:32px;">
+      <pre><span class="code-comment">// Connect to your hardware in seconds</span>
+<span class="code-keyword">final</span> hive = <span class="code-fn">HiveMind</span>(
+  broker: <span class="code-string">'mqtt://your-broker.io'</span>,
+  deviceId: <span class="code-string">'sensor-001'</span>,
+);
+
+<span class="code-keyword">await</span> hive.<span class="code-fn">connect</span>();
+hive.<span class="code-fn">subscribe</span>&lt;TemperatureReading&gt;(
+  topic: <span class="code-string">'sensors/temp'</span>,
+  onMessage: (reading) =&gt; <span class="code-fn">updateUI</span>(reading),
+);</pre>
+    </div>
+  </div>
+
+  <!-- DEVELOPER INTELLIGENCE PLATFORM -->
+  <div class="tool-section" id="dev-intelligence">
+    <div class="tool-header">
+      <div>
+        <span class="tool-badge badge-web">Web App · React</span>
+        <h2 class="tool-title">Developer Intelligence Platform</h2>
+        <p class="tool-tagline">
+          A web-based workspace for developers to manage tasks, track what they've learned across projects, 
+          write documentation, and see Git metrics — all in one dashboard. Built with React and Vite.
+        </p>
+        <div class="project-tags">
+          <span class="tag">React</span>
+          <span class="tag">Vite</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag tag-blue">Web App</span>
+        </div>
+      </div>
+      <div class="tool-right">
+        <div class="tool-right-label">Modules</div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Task management</span>
+          <span class="tool-stat-val">✓</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Learning journal</span>
+          <span class="tool-stat-val">✓</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Documentation</span>
+          <span class="tool-stat-val">✓</span>
+        </div>
+        <div class="tool-stat-row">
+          <span class="tool-stat-key">Git metrics</span>
+          <span class="tool-stat-val">✓</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-features-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">✅</div>
+        <div class="feature-card-title">Task Management</div>
+        <div class="feature-card-desc">Project-scoped tasks with status tracking, priorities, and a clean Kanban view for each codebase.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📖</div>
+        <div class="feature-card-title">Learning Journal</div>
+        <div class="feature-card-desc">Log what you learned during each sprint or session. Searchable, tagged, linked to commits and tasks.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📝</div>
+        <div class="feature-card-title">Built-in Docs</div>
+        <div class="feature-card-desc">Write and version technical documentation alongside your project — not scattered across Notion and Confluence.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📈</div>
+        <div class="feature-card-title">Git Metrics</div>
+        <div class="feature-card-desc">Commit frequency, PR cycle time, and contribution patterns visualized so you can see how a project is evolving.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔗</div>
+        <div class="feature-card-title">Project Linking</div>
+        <div class="feature-card-desc">Link tasks, docs, learnings, and commits together to create a full timeline of a project's history.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">⚡</div>
+        <div class="feature-card-title">Fast by default</div>
+        <div class="feature-card-desc">Vite-powered React frontend. Everything loads instantly. No bloat, no loading spinners for basic views.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">jerin<span>.</span>dev</div>
+    <p>© 2025 Jerin James · Kochi, Kerala</p>
+    <div class="footer-links">
+      <a href="../projects/">Projects</a>
+      <a href="./">Dev Tools</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Jerin James</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .page-hero {
+      padding: 80px 48px 60px;
+      max-width: 1280px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .page-hero h1 {
+      font-size: 56px; font-weight: 900;
+      letter-spacing: -2px; line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .page-hero h1 em { color: var(--orange); }
+    .page-hero p {
+      font-size: 16px; color: var(--gray-600);
+      max-width: 560px; line-height: 1.75;
+    }
+
+    /* ── FILTER ── */
+    .filters {
+      padding: 28px 48px;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 7px 18px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 100px;
+      font-size: 12px; font-weight: 600;
+      color: var(--gray-600);
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: var(--orange-pale);
+    }
+
+    /* ── PROJECT CARDS ── */
+    .projects-list {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 48px 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 28px;
+      align-items: start;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--gray-200);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s;
+    }
+    .project-row:hover { background: var(--gray-100); margin: 0 -24px; padding: 36px 24px; border-radius: 8px; }
+
+    .project-icon {
+      width: 72px; height: 72px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+    .icon-healthcare { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+    .icon-tools { background: linear-gradient(135deg, #fff3ec, #fed7aa); }
+    .icon-ecomm { background: linear-gradient(135deg, #eff6ff, #dbeafe); }
+    .icon-ai { background: linear-gradient(135deg, #fef9c3, #fde68a); }
+    .icon-erp { background: linear-gradient(135deg, #fdf4ff, #e9d5ff); }
+    .icon-music { background: linear-gradient(135deg, #ffe4e6, #fecdd3); }
+    .icon-web { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+
+    .project-info {}
+    .project-meta {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 6px;
+    }
+    .project-cat {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 22px; font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .project-desc {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.7;
+      max-width: 620px;
+      margin-bottom: 16px;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .project-right {
+      text-align: right;
+      flex-shrink: 0;
+      min-width: 160px;
+    }
+    .project-stat {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 700;
+      color: var(--black);
+    }
+    .project-stat-label {
+      font-size: 11px; color: var(--gray-400);
+      margin-bottom: 12px;
+    }
+    .project-link {
+      font-size: 12px; font-weight: 600;
+      color: var(--blue);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+
+    /* ── FULL PROJECT DETAIL blocks ── */
+    .project-detail {
+      max-width: 1280px; margin: 0 auto;
+      padding: 64px 48px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .project-detail:last-child { border-bottom: none; }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 80px;
+      align-items: start;
+    }
+    .detail-title {
+      font-size: 36px; font-weight: 900;
+      letter-spacing: -1px; margin-bottom: 12px;
+    }
+    .detail-desc {
+      font-size: 15px; color: var(--gray-600);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .detail-features {
+      margin-bottom: 28px;
+    }
+    .detail-features h4 {
+      font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--gray-400);
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+    }
+    .feature-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .feature-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; color: var(--black);
+      line-height: 1.6;
+    }
+    .feature-list li::before {
+      content: '→';
+      color: var(--orange);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .detail-sidebar {
+      background: var(--gray-100);
+      border-radius: 12px;
+      padding: 28px;
+      position: sticky;
+      top: 84px;
+    }
+    .sidebar-section { margin-bottom: 24px; }
+    .sidebar-section:last-child { margin-bottom: 0; }
+    .sidebar-label {
+      font-family: var(--font-mono);
+      font-size: 10px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--gray-400);
+      margin-bottom: 8px;
+    }
+    .sidebar-value {
+      font-size: 14px; font-weight: 600; color: var(--black);
+      line-height: 1.5;
+    }
+    .sidebar-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .impact-box {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-left: 3px solid var(--orange);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+    .impact-box p {
+      font-size: 13px;
+      color: var(--black);
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1024px) {
+      .detail-grid { grid-template-columns: 1fr; gap: 40px; }
+      .detail-sidebar { position: static; }
+    }
+    @media (max-width: 768px) {
+      .page-hero { padding: 48px 20px 40px; }
+      .page-hero h1 { font-size: 36px; }
+      .filters { padding: 20px; }
+      .projects-list { padding: 20px 20px 60px; }
+      .project-row { grid-template-columns: 1fr; gap: 16px; }
+      .project-right { text-align: left; }
+      .project-detail { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <nav>
+    <a href="../" class="nav-logo">jerin<span>.</span>dev</a>
+    <ul class="nav-links">
+      <li><a href="../">Home</a></li>
+      <li><a href="./" class="active">Projects</a></li>
+      <li><a href="../tools/">Dev Tools</a></li>
+      <li><a href="../about/">About</a></li>
+      <li><a href="../contact/" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero animate">
+    <div class="section-eyebrow">Portfolio</div>
+    <h1>Things I've <em>built</em><br>and shipped</h1>
+    <p>Real apps solving real problems — healthcare, commerce, AI, and more. Each one taught me something.</p>
+  </div>
+
+  <!-- DETAILED PROJECT SECTIONS -->
+
+  <div class="project-detail" id="clinicflow">
+    <div class="detail-grid">
+      <div>
+        <div class="section-eyebrow">Healthcare · Full Stack</div>
+        <h2 class="detail-title">ClinicFlow HMS</h2>
+        <p class="detail-desc">
+          A complete Hospital Management System built from the ground up. ClinicFlow covers the entire patient journey — 
+          from front desk check-in to lab results to pharmacy dispensing — across multiple hospital tenants on a shared backend.
+        </p>
+        <div class="impact-box">
+          <p>✓ Active at 5+ hospitals &nbsp;·&nbsp; Real-time patient data sync &nbsp;·&nbsp; Multi-tenant architecture</p>
+        </div>
+        <div class="detail-features">
+          <h4>What it includes</h4>
+          <ul class="feature-list">
+            <li>Front bench workbench — patient registration, appointments, queue management</li>
+            <li>Nurse workbench — vitals, notes, ward management</li>
+            <li>Doctor workbench — consultation, prescription, medical history</li>
+            <li>Lab workbench — sample tracking, result entry, report generation</li>
+            <li>Pharmacy workbench — dispensing, stock management</li>
+            <li>Admin panel — multi-tenant control, roles, billing, analytics</li>
+            <li>Auth system with role-based access across all workbenches</li>
+          </ul>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Flutter</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Multi-tenant</span>
+          <span class="tag">WebSockets</span>
+          <span class="tag">BLoC</span>
+          <span class="tag tag-orange">Healthcare</span>
+        </div>
+      </div>
+      <div class="detail-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">Category</div>
+          <div class="sidebar-value">Hospital Management System</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Platform</div>
+          <div class="sidebar-value">Flutter (mobile + tablet) + Web dashboard</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Key stat</div>
+          <div class="sidebar-value" style="font-size:24px; font-family: var(--font-display);">5+ hospitals</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Tech stack</div>
+          <div class="sidebar-tags">
+            <span class="tag tag-blue">Flutter</span>
+            <span class="tag tag-blue">Node.js</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-detail" id="plant">
+    <div class="detail-grid">
+      <div>
+        <div class="section-eyebrow">AI · Mobile App</div>
+        <h2 class="detail-title">Plant Disease Detector</h2>
+        <p class="detail-desc">
+          A mobile app that uses computer vision to identify plant diseases from a photo. 
+          Point your camera at a leaf, get a diagnosis and treatment recommendation in seconds. 
+          Built with a custom TensorFlow model trained on a large agricultural dataset.
+        </p>
+        <div class="impact-box">
+          <p>✓ 94% detection accuracy &nbsp;·&nbsp; 5,000+ daily scans &nbsp;·&nbsp; Real-time inference on device</p>
+        </div>
+        <div class="detail-features">
+          <h4>How it works</h4>
+          <ul class="feature-list">
+            <li>Photo capture → on-device TensorFlow Lite inference</li>
+            <li>Disease identification across 40+ plant species</li>
+            <li>Severity scoring and treatment recommendations</li>
+            <li>Offline-capable — no internet needed for detection</li>
+            <li>History log to track plant health over time</li>
+          </ul>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Flutter</span>
+          <span class="tag">TensorFlow Lite</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">On-device ML</span>
+          <span class="tag tag-orange">AI</span>
+        </div>
+      </div>
+      <div class="detail-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">Category</div>
+          <div class="sidebar-value">AI-powered Mobile App</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Platform</div>
+          <div class="sidebar-value">Flutter (iOS + Android)</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Model accuracy</div>
+          <div class="sidebar-value" style="font-size:28px; font-family: var(--font-display); color: var(--orange);">94%</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Daily scans</div>
+          <div class="sidebar-value" style="font-size:24px; font-family: var(--font-display);">5,000+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-detail" id="ecommerce">
+    <div class="detail-grid">
+      <div>
+        <div class="section-eyebrow">E-Commerce · Full Stack</div>
+        <h2 class="detail-title">Multi-Platform E-Commerce App</h2>
+        <p class="detail-desc">
+          A full-featured commerce platform with a Flutter frontend and Node.js/MongoDB backend. 
+          Handles products, search, cart workflows, payment processing, and role-based access for 
+          customers, vendors, and admins.
+        </p>
+        <div class="impact-box">
+          <p>✓ 10,000+ active users &nbsp;·&nbsp; ₹50L+ annual GMV &nbsp;·&nbsp; 1,000+ daily transactions</p>
+        </div>
+        <div class="detail-features">
+          <h4>Features</h4>
+          <ul class="feature-list">
+            <li>Product catalog with advanced filtering and full-text search</li>
+            <li>Cart, checkout, and payment gateway integration</li>
+            <li>Vendor dashboard — product management, orders, analytics</li>
+            <li>Admin panel — user management, inventory, revenue reports</li>
+            <li>Role-based access: customer, vendor, admin</li>
+            <li>Push notifications for order updates</li>
+          </ul>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Flutter</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Payment API</span>
+          <span class="tag">RBAC</span>
+        </div>
+      </div>
+      <div class="detail-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">Platform</div>
+          <div class="sidebar-value">Flutter + Node.js</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Users</div>
+          <div class="sidebar-value" style="font-size:24px; font-family: var(--font-display);">10,000+</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">GMV processed</div>
+          <div class="sidebar-value" style="font-size:24px; font-family: var(--font-display); color: var(--orange);">₹50L+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-detail" id="emrp">
+    <div class="detail-grid">
+      <div>
+        <div class="section-eyebrow">Business · ERP & Billing</div>
+        <h2 class="detail-title">EMRP — Business ERP System</h2>
+        <p class="detail-desc">
+          An ERP and billing system designed specifically for small and medium businesses in the 
+          ₹5L–₹25L/month revenue range. Makes GST compliance, invoicing, and inventory 
+          management approachable without a finance team.
+        </p>
+        <div class="impact-box">
+          <p>✓ 50+ active businesses &nbsp;·&nbsp; ₹10 Crore+ transactions processed</p>
+        </div>
+        <div class="detail-features">
+          <h4>What it does</h4>
+          <ul class="feature-list">
+            <li>GST-compliant billing with auto-calculation and filing reports</li>
+            <li>Smart invoicing — recurring, due reminders, payment tracking</li>
+            <li>Inventory management with low-stock alerts</li>
+            <li>Financial analytics — P&L, cash flow, revenue charts</li>
+            <li>Multi-user with role permissions (owner, accountant, staff)</li>
+            <li>Web dashboard + Flutter mobile app</li>
+          </ul>
+        </div>
+        <div class="project-tags">
+          <span class="tag">React / Next.js</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">GST API</span>
+          <span class="tag">Flutter</span>
+          <span class="tag tag-orange">ERP</span>
+        </div>
+      </div>
+      <div class="detail-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">Target users</div>
+          <div class="sidebar-value">SMBs doing ₹5L–₹25L/month</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Active businesses</div>
+          <div class="sidebar-value" style="font-size:24px; font-family: var(--font-display);">50+</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Transactions processed</div>
+          <div class="sidebar-value" style="font-size:22px; font-family: var(--font-display); color: var(--orange);">₹10 Crore+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Other apps row -->
+  <div style="max-width:1280px; margin: 0 auto; padding: 64px 48px;">
+    <div class="section-eyebrow">More apps</div>
+    <h2 style="font-family: var(--font-display); font-size:32px; font-weight:700; letter-spacing:-1px; margin-bottom: 40px;">
+      Other Flutter apps I've built
+    </h2>
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:20px;">
+      <div style="padding:24px; border:1px solid var(--gray-200); border-radius:12px;">
+        <div style="font-size:28px; margin-bottom:12px;">🎵</div>
+        <div style="font-family: var(--font-display); font-size:18px; font-weight:700; margin-bottom:8px;">Music App</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6; margin-bottom:12px;">Streaming music player with playlists, search, and offline mode. Flutter + Node.js backend.</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;"><span class="tag">Flutter</span><span class="tag">Audio</span></div>
+      </div>
+      <div style="padding:24px; border:1px solid var(--gray-200); border-radius:12px;">
+        <div style="font-size:28px; margin-bottom:12px;">🍽️</div>
+        <div style="font-family: var(--font-display); font-size:18px; font-weight:700; margin-bottom:8px;">Restaurant App</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6; margin-bottom:12px;">Menu browsing, table booking, delivery tracking. Real-time order status with WebSockets.</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;"><span class="tag">Flutter</span><span class="tag">Real-time</span></div>
+      </div>
+      <div style="padding:24px; border:1px solid var(--gray-200); border-radius:12px;">
+        <div style="font-size:28px; margin-bottom:12px;">📚</div>
+        <div style="font-family: var(--font-display); font-size:18px; font-weight:700; margin-bottom:8px;">Comic Reader</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6; margin-bottom:12px;">Manga-style comic reader with offline caching, page transitions, and reading progress sync.</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;"><span class="tag">Flutter</span><span class="tag">Offline-first</span></div>
+      </div>
+      <div style="padding:24px; border:1px solid var(--gray-200); border-radius:12px;">
+        <div style="font-size:28px; margin-bottom:12px;">✅</div>
+        <div style="font-family: var(--font-display); font-size:18px; font-weight:700; margin-bottom:8px;">Task Manager</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6; margin-bottom:12px;">Clean task management with projects, labels, due dates, and Kanban board view.</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;"><span class="tag">Flutter</span><span class="tag">Hive</span></div>
+      </div>
+      <div style="padding:24px; border:1px solid var(--gray-200); border-radius:12px;">
+        <div style="font-size:28px; margin-bottom:12px;">🩺</div>
+        <div style="font-family: var(--font-display); font-size:18px; font-weight:700; margin-bottom:8px;">Patient App</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6; margin-bottom:12px;">Patient-facing healthcare app for appointments, records, prescriptions and lab reports.</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;"><span class="tag">Flutter</span><span class="tag tag-orange">Healthcare</span></div>
+      </div>
+      <div style="padding:24px; border:1px solid var(--gray-200); border-radius:12px;">
+        <div style="font-size:28px; margin-bottom:12px;">👨‍⚕️</div>
+        <div style="font-family: var(--font-display); font-size:18px; font-weight:700; margin-bottom:8px;">Doctor Workbench</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6; margin-bottom:12px;">Doctor-facing tablet app — patient queue, consultations, prescriptions, and clinical notes.</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;"><span class="tag">Flutter</span><span class="tag tag-orange">Healthcare</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">jerin<span>.</span>dev</div>
+    <p>© 2025 Jerin James · Kochi, Kerala</p>
+    <div class="footer-links">
+      <a href="./">Projects</a>
+      <a href="../tools/">Dev Tools</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

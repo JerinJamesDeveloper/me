@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Jerin James</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .contact-layout {
+      max-width: 1280px; margin: 0 auto;
+      padding: 80px 48px 100px;
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 100px;
+      align-items: start;
+    }
+
+    .contact-left h1 {
+      font-size: 52px; font-weight: 900;
+      letter-spacing: -2px; line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .contact-left h1 em { color: var(--orange); }
+    .contact-left p {
+      font-size: 16px; color: var(--gray-600);
+      line-height: 1.75;
+      max-width: 480px;
+      margin-bottom: 48px;
+    }
+
+    .contact-ways { display: flex; flex-direction: column; gap: 12px; }
+    .contact-way {
+      display: flex; align-items: center; gap: 16px;
+      padding: 18px 20px;
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s;
+      background: white;
+    }
+    .contact-way:hover {
+      border-color: var(--orange);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transform: translateX(4px);
+    }
+    .contact-way-icon {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .icon-email { background: var(--orange-pale); }
+    .icon-linkedin { background: #eff6ff; }
+    .icon-github { background: var(--gray-100); }
+    .icon-twitter { background: #e0f2fe; }
+
+    .contact-way-info {}
+    .contact-way-label {
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--gray-400);
+      margin-bottom: 2px;
+    }
+    .contact-way-value {
+      font-size: 14px; font-weight: 600;
+      color: var(--black);
+    }
+    .contact-way-arrow {
+      margin-left: auto;
+      font-size: 16px;
+      color: var(--gray-200);
+      transition: color 0.2s;
+    }
+    .contact-way:hover .contact-way-arrow { color: var(--orange); }
+
+    /* ── FORM ── */
+    .contact-form {
+      background: var(--gray-100);
+      border-radius: 16px;
+      padding: 40px;
+      position: sticky; top: 84px;
+    }
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 22px; font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .form-subtitle {
+      font-size: 13px; color: var(--gray-400);
+      margin-bottom: 28px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-label {
+      display: block;
+      font-size: 12px; font-weight: 600;
+      color: var(--gray-600);
+      text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--black);
+      background: white;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--orange);
+    }
+    .form-textarea {
+      height: 100px;
+      resize: vertical;
+    }
+    .form-submit {
+      width: 100%;
+      padding: 13px;
+      background: var(--black);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 14px; font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      margin-top: 4px;
+    }
+    .form-submit:hover {
+      background: var(--orange);
+      transform: translateY(-1px);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* ── AVAILABILITY ── */
+    .availability-strip {
+      background: var(--black);
+      color: white;
+      padding: 56px 48px;
+    }
+    .availability-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .avail-left {}
+    .avail-status {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px;
+      background: rgba(16,185,129,0.15);
+      border: 1px solid rgba(16,185,129,0.3);
+      border-radius: 100px;
+      font-size: 12px; font-weight: 600;
+      color: #34d399;
+      margin-bottom: 12px;
+    }
+    .avail-status::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .avail-left h2 {
+      font-size: 28px; font-weight: 700;
+      letter-spacing: -0.5px; margin-bottom: 8px;
+    }
+    .avail-left p { font-size: 14px; color: #706c64; }
+    .avail-types { display: flex; gap: 10px; flex-wrap: wrap; }
+    .avail-type {
+      padding: 8px 18px;
+      border: 1px solid #2a2a28;
+      border-radius: 8px;
+      font-size: 13px; font-weight: 600;
+      color: #a8a49e;
+    }
+
+    @media (max-width: 1024px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+      .contact-form { position: static; }
+    }
+    @media (max-width: 768px) {
+      .contact-layout { padding: 48px 20px 60px; }
+      .contact-left h1 { font-size: 36px; }
+      .contact-form { padding: 28px 20px; }
+      .form-row { grid-template-columns: 1fr; }
+      .availability-strip { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <nav>
+    <a href="../" class="nav-logo">jerin<span>.</span>dev</a>
+    <ul class="nav-links">
+      <li><a href="../">Home</a></li>
+      <li><a href="../projects/">Projects</a></li>
+      <li><a href="../tools/">Dev Tools</a></li>
+      <li><a href="../about/">About</a></li>
+      <li><a href="./" class="active nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- AVAILABILITY STRIP -->
+  <div class="availability-strip">
+    <div class="availability-inner">
+      <div class="avail-left">
+        <div class="avail-status">Open to work</div>
+        <h2>Currently available for new projects</h2>
+        <p>Looking for full-time roles, contracts, or interesting freelance work.</p>
+      </div>
+      <div class="avail-types">
+        <div class="avail-type">Full-time</div>
+        <div class="avail-type">Contract</div>
+        <div class="avail-type">Freelance</div>
+        <div class="avail-type">Consulting</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT LAYOUT -->
+  <div class="contact-layout">
+    <div class="contact-left animate">
+      <div class="section-eyebrow">Get in touch</div>
+      <h1>Let's build<br>something <em>good.</em></h1>
+      <p>
+        Whether you have a project in mind, want to talk through an idea, 
+        or just want to connect — I'm easy to reach. 
+        Usually respond within a day.
+      </p>
+
+      <div class="contact-ways">
+        <a href="mailto:jerin@example.com" class="contact-way">
+          <div class="contact-way-icon icon-email">✉️</div>
+          <div class="contact-way-info">
+            <div class="contact-way-label">Email</div>
+            <div class="contact-way-value">jerin@example.com</div>
+          </div>
+          <div class="contact-way-arrow">→</div>
+        </a>
+
+        <a href="https://linkedin.com" target="_blank" class="contact-way">
+          <div class="contact-way-icon icon-linkedin">💼</div>
+          <div class="contact-way-info">
+            <div class="contact-way-label">LinkedIn</div>
+            <div class="contact-way-value">linkedin.com/in/jerinjames</div>
+          </div>
+          <div class="contact-way-arrow">→</div>
+        </a>
+
+        <a href="https://github.com" target="_blank" class="contact-way">
+          <div class="contact-way-icon icon-github">🐙</div>
+          <div class="contact-way-info">
+            <div class="contact-way-label">GitHub</div>
+            <div class="contact-way-value">github.com/jerinjames</div>
+          </div>
+          <div class="contact-way-arrow">→</div>
+        </a>
+
+        <a href="https://twitter.com" target="_blank" class="contact-way">
+          <div class="contact-way-icon icon-twitter">🐦</div>
+          <div class="contact-way-info">
+            <div class="contact-way-label">Twitter / X</div>
+            <div class="contact-way-value">@jerinjames_dev</div>
+          </div>
+          <div class="contact-way-arrow">→</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="animate delay-2">
+      <div class="contact-form">
+        <div class="form-title">Send a message</div>
+        <div class="form-subtitle">I'll get back to you within 24 hours.</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-input" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="you@email.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">What's this about?</label>
+          <select class="form-select">
+            <option value="">Select a topic</option>
+            <option>Full-time job opportunity</option>
+            <option>Freelance project</option>
+            <option>Flutter / dev question</option>
+            <option>Something else</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell me what you have in mind..."></textarea>
+        </div>
+
+        <button class="form-submit">Send message →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">jerin<span>.</span>dev</div>
+    <p>© 2025 Jerin James · Kochi, Kerala</p>
+    <div class="footer-links">
+      <a href="../projects/">Projects</a>
+      <a href="../tools/">Dev Tools</a>
+      <a href="../about/">About</a>
+      <a href="./">Contact</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "redirects": [
+      { "source": "/about", "destination": "/about/", "type": 301 },
+      { "source": "/projects", "destination": "/projects/", "type": 301 },
+      { "source": "/tools", "destination": "/tools/", "type": 301 },
+      { "source": "/contact", "destination": "/contact/", "type": 301 },
+      { "source": "/home", "destination": "/home/", "type": 301 },
+      { "source": "/about.html", "destination": "/about/", "type": 301 },
+      { "source": "/projects.html", "destination": "/projects/", "type": 301 },
+      { "source": "/tools.html", "destination": "/tools/", "type": 301 },
+      { "source": "/contact.html", "destination": "/contact/", "type": 301 },
+      { "source": "/home.html", "destination": "/home/", "type": 301 }
+    ]
+  }
+}

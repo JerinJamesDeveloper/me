@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Jerin James</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .about-hero {
+      max-width: 1280px; margin: 0 auto;
+      padding: 80px 48px 64px;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 80px;
+      align-items: start;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .about-hero h1 {
+      font-size: 52px; font-weight: 900;
+      letter-spacing: -2px; line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .about-hero h1 em { color: var(--orange); }
+    .about-hero p {
+      font-size: 16px; color: var(--gray-600);
+      line-height: 1.85; margin-bottom: 16px;
+    }
+    .about-hero p:last-child { margin-bottom: 0; }
+
+    .about-card {
+      background: var(--gray-100);
+      border-radius: 14px;
+      padding: 32px;
+      position: sticky; top: 84px;
+    }
+    .about-card-name {
+      font-family: var(--font-display);
+      font-size: 22px; font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+    .about-card-title {
+      font-size: 13px; color: var(--gray-400);
+      margin-bottom: 24px;
+    }
+    .about-card-row {
+      display: flex; justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 13px;
+    }
+    .about-card-row:last-child { border-bottom: none; }
+    .about-card-row-key { color: var(--gray-400); }
+    .about-card-row-val { font-weight: 600; }
+    .about-card-row-val a { color: var(--blue); text-decoration: none; }
+
+    /* ── TIMELINE ── */
+    .timeline-section {
+      max-width: 1280px; margin: 0 auto;
+      padding: 80px 48px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .timeline-section h2 {
+      font-size: 36px; font-weight: 700;
+      letter-spacing: -1px; margin-bottom: 48px;
+    }
+    .timeline-section h2 em { color: var(--orange); }
+
+    .timeline {
+      position: relative;
+      padding-left: 36px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--orange), var(--gray-200));
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 48px;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      position: absolute; left: -43px; top: 4px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--orange);
+    }
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 600;
+      color: var(--orange);
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .timeline-role {
+      font-size: 18px; font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .timeline-company {
+      font-size: 13px; color: var(--gray-400);
+      margin-bottom: 12px;
+    }
+    .timeline-desc {
+      font-size: 14px; color: var(--gray-600);
+      line-height: 1.75; max-width: 600px;
+    }
+
+    /* ── SKILLS FULL ── */
+    .skills-section {
+      max-width: 1280px; margin: 0 auto;
+      padding: 80px 48px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .skills-section h2 {
+      font-size: 36px; font-weight: 700;
+      letter-spacing: -1px; margin-bottom: 8px;
+    }
+    .skills-section > p {
+      font-size: 15px; color: var(--gray-600);
+      margin-bottom: 48px;
+    }
+
+    .skills-cats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+    .skill-cat-card {
+      background: var(--gray-100);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .skill-cat-icon {
+      font-size: 20px; margin-bottom: 10px;
+    }
+    .skill-cat-name {
+      font-size: 13px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      color: var(--black);
+    }
+    .skill-list {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .skill-chip {
+      padding: 4px 10px;
+      background: white;
+      border-radius: 4px;
+      font-size: 12px; font-weight: 500;
+      color: var(--black);
+      border: 1px solid var(--gray-200);
+    }
+
+    /* ── VALUES ── */
+    .values-section {
+      background: var(--black);
+      color: white;
+      padding: 80px 48px;
+    }
+    .values-inner {
+      max-width: 1280px; margin: 0 auto;
+    }
+    .values-inner h2 {
+      font-size: 36px; font-weight: 700;
+      letter-spacing: -1px; margin-bottom: 48px;
+    }
+    .values-inner h2 em { color: var(--orange); }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 32px;
+    }
+    .value-item {
+      padding: 28px 24px;
+      border: 1px solid #2a2a28;
+      border-radius: 10px;
+      transition: border-color 0.2s;
+    }
+    .value-item:hover { border-color: var(--orange); }
+    .value-num {
+      font-family: var(--font-display);
+      font-size: 36px; font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 8px;
+      letter-spacing: -1px;
+    }
+    .value-title {
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .value-desc {
+      font-size: 13px;
+      color: #706c64;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1024px) {
+      .about-hero { grid-template-columns: 1fr; gap: 40px; }
+      .about-card { position: static; }
+      .skills-cats { grid-template-columns: 1fr 1fr; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .about-hero { padding: 48px 20px 40px; }
+      .about-hero h1 { font-size: 36px; }
+      .timeline-section, .skills-section { padding: 60px 20px; }
+      .skills-cats { grid-template-columns: 1fr; }
+      .values-section { padding: 60px 20px; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <nav>
+    <a href="../" class="nav-logo">jerin<span>.</span>dev</a>
+    <ul class="nav-links">
+      <li><a href="../">Home</a></li>
+      <li><a href="../projects/">Projects</a></li>
+      <li><a href="../tools/">Dev Tools</a></li>
+      <li><a href="./" class="active">About</a></li>
+      <li><a href="../contact/" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ABOUT HERO -->
+  <div class="about-hero">
+    <div class="animate">
+      <div class="section-eyebrow">About me</div>
+      <h1>Developer from<br>Kerala, <em>India.</em></h1>
+      <p>
+        I'm Jerin James — a software developer based in Kochi with 3+ years of experience 
+        building mobile apps and full-stack systems. My main home is Flutter, but I'm 
+        comfortable across the whole stack when the problem calls for it.
+      </p>
+      <p>
+        I got into development because I wanted to build things that people actually use. 
+        That hasn't changed. Every project I take on, I'm thinking about the end user — 
+        whether that's a doctor checking patient records mid-consultation, or another 
+        developer trying to debug their app at 2am.
+      </p>
+      <p>
+        Right now I'm a LIMS Developer at MEDAS in Kochi, building Flutter apps for 
+        healthcare environments and working with medical device protocols like HL7 and ASTM. 
+        On the side, I keep building tools for the Flutter community.
+      </p>
+      <p>
+        I believe in clean code, honest architecture decisions, and shipping things that work. 
+        Not everything needs microservices. Not everything needs a design system. 
+        But everything should work well and be maintainable by a human.
+      </p>
+    </div>
+    <div class="animate delay-2">
+      <div class="about-card">
+        <div class="about-card-name">Jerin James</div>
+        <div class="about-card-title">Software Developer</div>
+        <div class="about-card-row">
+          <span class="about-card-row-key">Location</span>
+          <span class="about-card-row-val">Kochi, Kerala</span>
+        </div>
+        <div class="about-card-row">
+          <span class="about-card-row-key">Currently at</span>
+          <span class="about-card-row-val">MEDAS</span>
+        </div>
+        <div class="about-card-row">
+          <span class="about-card-row-key">Role</span>
+          <span class="about-card-row-val">LIMS Developer</span>
+        </div>
+        <div class="about-card-row">
+          <span class="about-card-row-key">Experience</span>
+          <span class="about-card-row-val">3+ years</span>
+        </div>
+        <div class="about-card-row">
+          <span class="about-card-row-key">Primary stack</span>
+          <span class="about-card-row-val">Flutter · Node.js · React</span>
+        </div>
+        <div class="about-card-row">
+          <span class="about-card-row-key">Open to work</span>
+          <span class="about-card-row-val" style="color: #059669;">✓ Yes</span>
+        </div>
+        <div class="about-card-row">
+          <span class="about-card-row-key">Email</span>
+          <span class="about-card-row-val"><a href="mailto:jerin@example.com">jerin@example.com</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline-section">
+    <div class="section-eyebrow">Experience</div>
+    <h2>Where I've <em>worked</em></h2>
+    <div class="timeline">
+      <div class="timeline-item animate">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">May 2025 – Present</div>
+        <div class="timeline-role">Software Developer — LIMS Developer</div>
+        <div class="timeline-company">MEDAS · Kochi, India</div>
+        <div class="timeline-desc">
+          Building Flutter applications for laboratory and healthcare environments. 
+          Designing REST APIs, implementing medical device integrations with HL7 and ASTM protocols, 
+          and developing backend services in Node.js and C#. Working with lab equipment integrations 
+          and patient data systems that run in real hospital environments.
+        </div>
+      </div>
+
+      <div class="timeline-item animate delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2022 – 2025</div>
+        <div class="timeline-role">Freelance Flutter & Full-Stack Developer</div>
+        <div class="timeline-company">Independent · Remote</div>
+        <div class="timeline-desc">
+          Built 20+ production apps for clients across healthcare, e-commerce, and business sectors. 
+          Developed the Embit suite of developer tools, ClinicFlow HMS, the EMRP billing system, 
+          and various Flutter apps for restaurants, music streaming, and task management. 
+          Also built and maintained Node.js backends and React web frontends.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="skills-section">
+    <div class="section-eyebrow">Technical skills</div>
+    <h2>What I work with</h2>
+    <p>The tools I reach for most, organized by area. I have real production experience with all of these.</p>
+
+    <div class="skills-cats">
+      <div class="skill-cat-card animate">
+        <div class="skill-cat-icon">📱</div>
+        <div class="skill-cat-name">Mobile (Flutter)</div>
+        <div class="skill-list">
+          <span class="skill-chip">Flutter</span>
+          <span class="skill-chip">Dart</span>
+          <span class="skill-chip">BLoC</span>
+          <span class="skill-chip">Cubit</span>
+          <span class="skill-chip">GetIt</span>
+          <span class="skill-chip">Clean Architecture</span>
+          <span class="skill-chip">Hive</span>
+          <span class="skill-chip">Riverpod</span>
+          <span class="skill-chip">Animations</span>
+          <span class="skill-chip">Platform channels</span>
+        </div>
+      </div>
+
+      <div class="skill-cat-card animate delay-1">
+        <div class="skill-cat-icon">⚙️</div>
+        <div class="skill-cat-name">Backend & APIs</div>
+        <div class="skill-list">
+          <span class="skill-chip">Node.js</span>
+          <span class="skill-chip">Express</span>
+          <span class="skill-chip">C# / .NET</span>
+          <span class="skill-chip">REST APIs</span>
+          <span class="skill-chip">WebSockets</span>
+          <span class="skill-chip">MQTT</span>
+          <span class="skill-chip">JWT / Auth</span>
+          <span class="skill-chip">Microservices</span>
+        </div>
+      </div>
+
+      <div class="skill-cat-card animate delay-2">
+        <div class="skill-cat-icon">🌐</div>
+        <div class="skill-cat-name">Web (React)</div>
+        <div class="skill-list">
+          <span class="skill-chip">React</span>
+          <span class="skill-chip">Next.js</span>
+          <span class="skill-chip">Vite</span>
+          <span class="skill-chip">TypeScript</span>
+          <span class="skill-chip">TailwindCSS</span>
+          <span class="skill-chip">JavaScript</span>
+          <span class="skill-chip">HTML / CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-cat-card animate">
+        <div class="skill-cat-icon">💾</div>
+        <div class="skill-cat-name">Data & DevOps</div>
+        <div class="skill-list">
+          <span class="skill-chip">PostgreSQL</span>
+          <span class="skill-chip">MongoDB</span>
+          <span class="skill-chip">Firebase</span>
+          <span class="skill-chip">Docker</span>
+          <span class="skill-chip">Git</span>
+          <span class="skill-chip">Linux</span>
+          <span class="skill-chip">CI/CD</span>
+          <span class="skill-chip">AWS / GCP</span>
+        </div>
+      </div>
+
+      <div class="skill-cat-card animate delay-1">
+        <div class="skill-cat-icon">🏥</div>
+        <div class="skill-cat-name">Healthcare Tech</div>
+        <div class="skill-list">
+          <span class="skill-chip">HL7 Protocol</span>
+          <span class="skill-chip">ASTM Protocol</span>
+          <span class="skill-chip">LIMS</span>
+          <span class="skill-chip">Medical devices</span>
+          <span class="skill-chip">Patient data</span>
+          <span class="skill-chip">HIPAA awareness</span>
+        </div>
+      </div>
+
+      <div class="skill-cat-card animate delay-2">
+        <div class="skill-cat-icon">🤖</div>
+        <div class="skill-cat-name">AI & Tooling</div>
+        <div class="skill-list">
+          <span class="skill-chip">TensorFlow Lite</span>
+          <span class="skill-chip">Computer Vision</span>
+          <span class="skill-chip">ML integration</span>
+          <span class="skill-chip">AI Agents</span>
+          <span class="skill-chip">Code generation</span>
+          <span class="skill-chip">Dart codegen</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VALUES -->
+  <div class="values-section">
+    <div class="values-inner">
+      <div class="section-eyebrow" style="color: var(--orange);">How I work</div>
+      <h2>Things I actually <em>believe in</em></h2>
+      <div class="values-grid">
+        <div class="value-item">
+          <div class="value-num">01</div>
+          <div class="value-title">Ship first, refactor with purpose</div>
+          <div class="value-desc">Getting something working and in users' hands is worth more than perfect architecture that never ships. But technical debt is real — I pay it back intentionally.</div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">02</div>
+          <div class="value-title">Readable code over clever code</div>
+          <div class="value-desc">A future maintainer (often me) should be able to read my code and understand it without comments. Cleverness for its own sake is a smell.</div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">03</div>
+          <div class="value-title">Understand the problem first</div>
+          <div class="value-desc">I don't start writing code until I understand what we're actually trying to solve. The wrong solution, implemented perfectly, is still wrong.</div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">04</div>
+          <div class="value-title">Architecture should earn its complexity</div>
+          <div class="value-desc">Not every project needs microservices or clean architecture. I match the architecture to the actual scale and lifespan of what we're building.</div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">05</div>
+          <div class="value-title">Developer experience matters</div>
+          <div class="value-desc">That's why I build dev tools. A codebase that's a joy to work in produces better software. DX is a real business concern, not a luxury.</div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">06</div>
+          <div class="value-title">Keep learning, build things</div>
+          <div class="value-desc">The best way I've found to learn something is to build a real project with it. Reading docs is good. Shipping something is better.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">jerin<span>.</span>dev</div>
+    <p>© 2025 Jerin James · Kochi, Kerala</p>
+    <div class="footer-links">
+      <a href="../projects/">Projects</a>
+      <a href="../tools/">Dev Tools</a>
+      <a href="./">About</a>
+      <a href="../contact/">Contact</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
